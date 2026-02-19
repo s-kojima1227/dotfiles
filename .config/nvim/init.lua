@@ -1,5 +1,9 @@
 -- 基本設定
 
+-- リーダーキーをスペースに設定（lazy.nvimより前に設定する必要あり）
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- 行番号を表示
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -30,3 +34,30 @@ vim.opt.swapfile = false
 -- エンコーディング
 vim.opt.encoding = "utf-8"
 vim.opt.fileencoding = "utf-8"
+
+-- lazy.nvim（プラグインマネージャー）のセットアップ
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not vim.loop.fs_stat(lazypath) then
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "https://github.com/folke/lazy.nvim.git",
+    "--branch=stable",
+    lazypath,
+  })
+end
+vim.opt.rtp:prepend(lazypath)
+
+-- プラグインの設定
+require("lazy").setup({
+  -- カラースキーム: tokyonight
+  {
+    "folke/tokyonight.nvim",
+    lazy = false,    -- 起動時に読み込む
+    priority = 1000, -- 他のプラグインより先に読み込む
+    config = function()
+      vim.cmd([[colorscheme tokyonight]])
+    end,
+  },
+})
